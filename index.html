@@ -40,14 +40,14 @@ button{background:transparent;color:#f8f3ee;border:1.5px solid #ff7597}
 </head>
 <body>
 <section id="topo">
-  <div><h1>Sofia</h1><p>antes que você pergunte: sim, fui eu</p></div>
+  <div><h1>Sofia</h1><p>antes que você pergunte: sim, eu fiz um site pra você</p></div>
   <div id="palco"></div>
   <p>Essas não morrem se você esquecer a água. Gira aí ↓</p>
 </section>
-<section class="r a"><h2>Eu ia mandar só um “oi, sumida”.</h2><p>Aí criei vergonha na cara.</p></section>
+<section class="r a"><h2>Eu ia mandar só um “oi, td bem?”.</h2><p>Aí criei vergonha na cara.</p></section>
 <section class="r b"><h2>Gosto de você.</h2><p>Pronto, falei. Pode printar.</p></section>
 <section class="r c2"><h2>Tenho um estoque de assunto besta guardado pra você.</h2><p>Metade não presta. A outra metade é pior.</p></section>
-<section class="r d"><h2>Não sei se sou o mais bonito.</h2><p>Mas fui o que fez um site. Isso tem que contar.</p></section>
+<section class="r d"><h2>Não sei se sou o mais bonito.</h2><p>Mas fui o único que fez um site. Isso tem que contar.</p></section>
 <section class="r" id="fim">
   <h2 id="pergunta">E aí, Sofia, bora?</h2>
   <p id="apoio">Escolhe um. O último também vale, eu aguento.</p>
@@ -77,7 +77,7 @@ function coracao(x, y){
 setInterval(() => coracao(Math.random()*innerWidth, innerHeight*(.6+Math.random()*.4)), 1800);
 addEventListener('click', e => { for(let i=0;i<7;i++) coracao(e.clientX+Math.random()*80-40, e.clientY+Math.random()*40-20); });
 // Seu número com 55 + DDD, só dígitos. Vazio: ela escolhe o contato no WhatsApp.
-const WHATSAPP = "";
+const WHATSAPP = "+55 88 99449 5365";
 const $ = id => document.getElementById(id);
 const inicial = [$('pergunta').textContent, $('apoio').textContent];
 // [título na tela, texto de apoio, mensagem que ela manda]
