@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Sofia 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Lora:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#102a3c;color:#20252b;font:500 1.15rem/1.65 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+section{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:48px 26px}
+h1{font:700 clamp(4.5rem,20vw,9rem)/1.1 "Playfair Display",Georgia,serif;color:#ffd27a}
+h2{font:700 clamp(1.9rem,7vw,3.4rem)/1.3 "Playfair Display",Georgia,serif;max-width:18ch}
+p{max-width:32ch;font-size:clamp(1.15rem,4vw,1.35rem)}
+#topo{min-height:100vh;justify-content:space-between;gap:0;padding:30px 0 18px;color:#fdf6ea;background:linear-gradient(175deg,#102a3c,#1d5b63 65%,#3d8b7d)}
+#palco{width:100%;flex:1;min-height:55vh;position:relative}
+#palco canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.a{background:linear-gradient(160deg,#fff8ec,#ffd9bd)}
+.b{background:linear-gradient(160deg,#173f35,#2f7a63);color:#fff8ec}
+.c2{background:linear-gradient(160deg,#ffd66b,#ff9f68)}
+.d{background:linear-gradient(160deg,#27214d,#6d3b72);color:#fff8ec}
+#fim{background:linear-gradient(160deg,#fff8ec,#cfe6cf)}
+.r>*{opacity:0;transform:translateY(36px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.r.ver>*{opacity:1;transform:none}
+#botoes{display:grid;gap:12px;width:min(320px,100%)}
+button,#enviar{font:700 1.15rem "Playfair Display",serif;padding:14px 26px;border-radius:14px;border:2px solid #173f35;background:#fff;color:#173f35;cursor:pointer;text-decoration:none}
+#enviar{background:#1f8f55;border-color:#1f8f55;color:#fff}
+#mudar{border:0;background:none;font-size:.95rem;text-decoration:underline}
+[hidden]{display:none!important}
+.c{position:fixed;pointer-events:none;animation:sobe 3.5s ease-out forwards;z-index:5}
+@keyframes sobe{to{transform:translateY(-40vh) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.c{display:none}.r>*{opacity:1;transform:none;transition:none}}
+body,#topo,.a,.b,.c2,.d,#fim{background:#0d0b0f;color:#f8f3ee}
+h1{color:#ff7597}
+.a h2{color:#ffd479}.b h2{color:#ff7597}.c2 h2{color:#86e0bd}.d h2{color:#c3a2ff}
+button{background:transparent;color:#f8f3ee;border:1.5px solid #ff7597}
+#mudar{border:0}
+</style>
+</head>
+<body>
+<section id="topo">
+  <div><h1>Sofia</h1><p>antes que você pergunte: sim, fui eu</p></div>
+  <div id="palco"></div>
+  <p>Essas não morrem se você esquecer a água. Gira aí ↓</p>
+</section>
+<section class="r a"><h2>Eu ia mandar só um “oi, sumida”.</h2><p>Aí criei vergonha na cara.</p></section>
+<section class="r b"><h2>Gosto de você.</h2><p>Pronto, falei. Pode printar.</p></section>
+<section class="r c2"><h2>Tenho um estoque de assunto besta guardado pra você.</h2><p>Metade não presta. A outra metade é pior.</p></section>
+<section class="r d"><h2>Não sei se sou o mais bonito.</h2><p>Mas fui o que fez um site. Isso tem que contar.</p></section>
+<section class="r" id="fim">
+  <h2 id="pergunta">E aí, Sofia, bora?</h2>
+  <p id="apoio">Escolhe um. O último também vale, eu aguento.</p>
+  <div id="botoes">
+    <button data-r="sorvete">🍦 Sorvete na Eli</button>
+    <button data-r="praca">🌳 Sentar em qualquer banco no meio da praça e falar doidiça</button>
+    <button data-r="festa">🎉 Se ver no meio da festa (se você for, lógico) e sair andando por aí que nem dois doidos</button>
+    <button data-r="nao">🐶 Não, cachorro fedorento</button>
+  </div>
+  <a id="enviar" target="_blank" rel="noopener" hidden>Mandar minha resposta 💬</a>
+  <button id="mudar" hidden>Mudar resposta</button>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('ver')), {threshold:.25});
+document.querySelectorAll('.r').forEach(e => obs.observe(e));
+
+function coracao(x, y){
+  const h = document.createElement('span');
+  h.className = 'c'; h.textContent = '❀';
+  const cor = ['#ffd27a','#ff7a59','#5ec2a8','#b48cff'][Math.random()*4|0];
+  h.style.cssText = `color:${cor};left:${x}px;top:${y}px;font-size:${14+Math.random()*26}px`;
+  document.body.append(h);
+  setTimeout(() => h.remove(), 3000);
+}
+setInterval(() => coracao(Math.random()*innerWidth, innerHeight*(.6+Math.random()*.4)), 1800);
+addEventListener('click', e => { for(let i=0;i<7;i++) coracao(e.clientX+Math.random()*80-40, e.clientY+Math.random()*40-20); });
+// Seu número com 55 + DDD, só dígitos. Vazio: ela escolhe o contato no WhatsApp.
+const WHATSAPP = "";
+const $ = id => document.getElementById(id);
+const inicial = [$('pergunta').textContent, $('apoio').textContent];
+// [título na tela, texto de apoio, mensagem que ela manda]
+const RESPOSTAS = {
+  sorvete: ['Sorvete na Eli!', 'O sabor você escolhe. Só não vale demorar meia hora.', 'Escolhi: sorvete na Eli 🍦'],
+  praca: ['Banco da praça!', 'Já vou separando as doidiças.', 'Escolhi: banco da praça pra falar doidiça 🌳'],
+  festa: ['Te acho na festa.', 'Depois a gente some andando sem rumo.', 'Escolhi: te ver na festa e sair andando por aí 🎉'],
+  nao: ['Justo.', 'Vou ali tomar um banho.', 'Não, cachorro fedorento 🐶']
+};
+$('botoes').onclick = e => {
+  const r = RESPOSTAS[e.target.dataset.r];
+  if(!r) return;
+  $('pergunta').textContent = r[0];
+  $('apoio').textContent = r[1];
+  $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(r[2])}`;
+  $('botoes').hidden = true;
+  $('enviar').hidden = $('mudar').hidden = false;
+};
+$('mudar').onclick = () => {
+  [$('pergunta').textContent, $('apoio').textContent] = inicial;
+  $('botoes').hidden = false;
+  $('enviar').hidden = $('mudar').hidden = true;
+};
+
+// ---------- buquê 3D ----------
+function buque(){
+  const palco = document.getElementById('palco');
+  const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  const ren = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  ren.setPixelRatio(Math.min(devicePixelRatio, 2));
+  palco.append(ren.domElement);
+  cena.add(new THREE.HemisphereLight(0xffffff, 0xd9a0b0, 1.12));
+  const sol = new THREE.DirectionalLight(0xffffff, .55); sol.position.set(3,6,7); cena.add(sol);
+  const V = (x,y,z) => new THREE.Vector3(x,y,z);
+  const mat = (cor, extra) => new THREE.MeshStandardMaterial(Object.assign({color:cor, roughness:.75, side:THREE.DoubleSide}, extra));
+  const grupo = new THREE.Group(); cena.add(grupo);
+
+  // pétala curva: largura arredondada, concha nas bordas e ponta virada para fora
+  function petala(cor, concha, virada, ponta){
+    const g = new THREE.PlaneGeometry(1,1,12,12), p = g.attributes.position, cores = [];
+    const [c1, c2] = [].concat(cor);
+    const base = new THREE.Color(c1), topo = new THREE.Color(c2 ?? c1);
+    if(c2 === undefined){ base.multiplyScalar(.55); topo.lerp(new THREE.Color(0xffffff), .12); }
+    for(let i=0;i<p.count;i++){
+      const u = p.getX(i), v = p.getY(i)+.5;
+      const larg = ponta ? Math.sin(Math.PI*v)*.8 : Math.sin(Math.PI*Math.min(v*.78+.04,1))**.6;
+      p.setXYZ(i, u*larg, v - (ponta?0:u*u*v*.5), u*u*concha*(.3+v) - v**4*virada + v*(1-v)*.25);
+      const c = base.clone().lerp(topo, Math.min(1, v*1.15));
+      cores.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, mat(0xffffff, {vertexColors:true}));
+  }
+  function rosa(cor){
+    const flor = new THREE.Group(), N = 26;
+    for(let i=0;i<N;i++){
+      const k = i/(N-1), giro = new THREE.Group(), m = petala(cor, 1.5-k*.8, k*k*.45);
+      m.scale.setScalar(.38+k*.62);
+      m.rotation.x = .04 + k**1.6*1.15;
+      m.position.z = k*.08;
+      giro.rotation.y = i*2.39996;
+      giro.add(m); flor.add(giro);
+    }
+    return flor;
+  }
+  const no = V(0,-1.7,0), verde = mat(0x3f6b37);
+  const haste = (a, b, r) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, V(b.x*.25, (a.y+b.y)/2, b.z*.25), b), 16, r, 7), verde);
+
+  const lugares = [[0,2.25,0],[1.15,1.85,.45],[-1.15,1.85,.4],[.45,1.6,1.25],[-.6,1.55,1.15],[1.45,1.3,-.55],[-1.45,1.35,-.5],[.35,1.9,-1.15],[-.55,1.7,-1.2],[0,.95,1.55],[1.6,.85,.55],[-1.6,.9,.6]];
+  const tons = [[0x9c0b4a,0xff5c8a],[0xf2542d,0xffcf8a],[0x7b3fd1,0xe6bfff],[0xd8146a,0xffa8d2],[0xf08c00,0xffec8a],[0xa8001f,0xff6b63],[0xff7fa4,0xfff3ea]];
+  const flores = [];
+  lugares.forEach(([x,y,z], i) => {
+    const f = rosa(tons[i%tons.length]), pos = V(x,y,z);
+    f.position.copy(pos);
+    f.quaternion.setFromUnitVectors(V(0,1,0), V(x*.7, 1.1, z*.8+.25).normalize());
+    f.scale.setScalar(.72);
+    flores.push(f);
+    grupo.add(f, haste(no, pos, .045), haste(V(x*.12,-3.3,z*.12), no, .045));
+  });
+  for(let i=0;i<22;i++){
+    const a = i*2.39996, folha = petala(0x4f8a45, .7, .5, true);
+    folha.position.set(Math.cos(a)*1.35, .2+(i%4)*.22, Math.sin(a)*1.25);
+    folha.rotation.set(Math.sin(a)*1.1, 0, -Math.cos(a)*1.1);
+    folha.scale.set(.8,1.3,.8);
+    grupo.add(folha);
+  }
+  // mosquitinho
+  const bolinha = new THREE.SphereGeometry(.045,8,8), miudas = [0xffffff,0xffd84d,0xb88cff,0x7fd0ff,0xff9ec4].map(c => mat(c, {emissive:new THREE.Color(c).multiplyScalar(.28)}));
+  for(let i=0;i<260;i++){
+    const a = i*2.39996, k = Math.sqrt((i+.5)/260);
+    const b = new THREE.Mesh(bolinha, miudas[i%5]);
+    b.position.set(Math.cos(a)*k*2.05, 2.35-k*k*1.5+Math.sin(i*7)*.22, Math.sin(a)*k*1.8);
+    grupo.add(b);
+  }
+  // papel de embrulho com borda ondulada
+  function embrulho(cor, raio, alto, fase){
+    const g = new THREE.CylinderGeometry(raio, .3, alto, 64, 10, true), p = g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const t = p.getY(i)/alto+.5, a = Math.atan2(p.getZ(i), p.getX(i));
+      p.setY(i, p.getY(i) + t**3*(Math.sin(a*5+fase)*.28 - Math.max(0,Math.sin(a))*.55));
+    }
+    g.computeVertexNormals();
+    const cores = [], a1 = new THREE.Color(cor[0]), a2 = new THREE.Color(cor[1]);
+    for(let i=0;i<p.count;i++){
+      const c = a1.clone().lerp(a2, Math.min(1, Math.max(0, p.getY(i)/alto + .5 + p.getX(i)*.12)));
+      cores.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(cores, 3));
+    const m = new THREE.Mesh(g, mat(0xffffff, {vertexColors:true, roughness:.9, emissive:0x2a141c}));
+    m.position.y = -2.2 + alto/2;
+    grupo.add(m);
+  }
+  embrulho([0xd9c2ff,0xfff4ec], 1.75, 2.75, 1.5);
+  embrulho([0xc792ea,0xffb3a7], 1.62, 2.3, 0);
+  const fita = mat(0xd6246e, {roughness:.35});
+  const anel = new THREE.Mesh(new THREE.TorusGeometry(.55,.09,12,48), fita);
+  anel.rotation.x = Math.PI/2; anel.position.y = -1.55; grupo.add(anel);
+  for(const s of [-1,1]){
+    const laco = new THREE.Mesh(new THREE.TorusGeometry(.3,.08,10,32), fita);
+    laco.position.set(s*.32,-1.5,.68); laco.scale.y = .6; laco.rotation.z = -s*.35;
+    const ponta = new THREE.Mesh(new THREE.BoxGeometry(.15,1,.03), fita);
+    ponta.position.set(s*.26,-2.05,.72); ponta.rotation.z = s*.3;
+    grupo.add(laco, ponta);
+  }
+
+  let giro = 0, vel = 0, preso = null;
+  ren.domElement.onpointerdown = e => { preso = e.clientX; vel = 0; };
+  addEventListener('pointerup', () => preso = null);
+  addEventListener('pointercancel', () => preso = null);
+  addEventListener('pointermove', e => { if(preso !== null){ vel = (e.clientX-preso)*.01; giro += vel; preso = e.clientX; } });
+  function medir(){
+    const w = palco.clientWidth, h = palco.clientHeight;
+    ren.setSize(w, h); cam.aspect = w/h;
+    const d = Math.max(12, 9.6/cam.aspect);
+    cam.position.set(0, d*.22, d); cam.lookAt(0,0,0); cam.updateProjectionMatrix();
+  }
+  addEventListener('resize', medir); medir();
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function quadro(t = 0){
+    requestAnimationFrame(quadro);
+    if(palco.getBoundingClientRect().bottom < 0) return;
+    if(preso === null){ giro += vel; vel *= .95; }
+    grupo.rotation.y = giro + (calmo ? 0 : Math.sin(t/2600)*.4);
+    grupo.rotation.z = calmo ? 0 : Math.sin(t/1900)*.025;
+    flores.forEach((f,i) => {
+      const k = calmo ? 1 : Math.min(1, Math.max(0, (t-200-i*130)/1100));
+      f.scale.setScalar(.72*(1-(1-k)**3)*(1 + Math.sin(t/800+i)*.025));
+    });
+    ren.render(cena, cam);
+  })();
+}
+try{ buque(); }catch(e){
+  console.error(e);
+  document.getElementById('palco').innerHTML = '<div style="font-size:9rem">💐</div>';
+}
+</script>
+</body>
+</html>
